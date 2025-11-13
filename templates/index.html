@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot Jessy Djonga</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">🤖 Chatbot Jessy Djonga</h1>
+
+    <div class="chatbox" id="chatbox"></div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Posez votre question ici..." autofocus />
+      <button onclick="sendMessage()">Envoyer</button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const chatbox = document.getElementById("chatbox");
+      chatbox.innerHTML += `<div class="bubble user">🧑 ${text}</div>`;
+      input.value = "";
+
+      const response = await fetch("/chatbot", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text })
+      });
+
+      const data = await response.json();
+      chatbox.innerHTML += `
+        <div class="bubble bot">
+          🤖 ${data.response}
+          <div class="meta">Catégorie: ${data.label} | Confiance: ${data.similarity.toFixed(2)}</div>
+        </div>
+      `;
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+    document.getElementById("userInput").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>

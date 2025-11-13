@@ -1,0 +1,7 @@
+/models
+/__pycache__/
+.env
+.ipynb_checkpoints
+.vscode
+.DS_Store
+/repos

@@ -1,0 +1,105 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 500px;
+    height: 700px; /* 🔐 Taille fixe */
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  
+  .title {
+    text-align: center;
+    background-color: #0078FF;
+    color: white;
+    padding: 15px;
+    margin: 0;
+    font-size: 1.5em;
+  }
+  
+  .chatbox {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background-color: #e5ddd5;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .bubble {
+    padding: 10px 15px;
+    border-radius: 20px;
+    max-width: 80%;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+  }
+  
+  /* ✅ Utilisateur = gris clair, aligné à droite */
+  .user {
+    align-self: flex-end;
+    background-color: #f1f0f0;
+    color: #333;
+    border-bottom-right-radius: 0;
+  }
+  
+  /* ✅ Bot = bleu, aligné à gauche */
+  .bot {
+    align-self: flex-start;
+    background-color: #0078FF;
+    color: white;
+    border-bottom-left-radius: 0;
+  }
+  
+  .meta {
+    font-size: 0.75em;
+    color: #dfe9f3;
+    margin-top: 5px;
+  }
+  
+  .input-area {
+    display: flex;
+    border-top: 1px solid #ccc;
+    padding: 10px;
+    background: #fafafa;
+  }
+  
+  input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    font-size: 1em;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    outline: none;
+  }
+  
+  button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    font-weight: bold;
+    background-color: #0078FF;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  button:hover {
+    background-color: #005ecb;
+  }
+  
